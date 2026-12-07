@@ -56,6 +56,9 @@ function on_plugins_loaded() {
 				// The plugin will self activate from here
 			}
 		}
+
+		// Always redact logs.
+		add_filter( 'pre_option_patchstack_log_redaction', '__return_true' );
 	}
 }
 
