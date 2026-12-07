@@ -18,7 +18,7 @@ function bootstrap() {
 	// No need for the mu-plugin file to be written.
 	define( 'PS_DISABLE_MU', true );
 	add_action( 'plugins_loaded', __NAMESPACE__ . '\\on_plugins_loaded', 1 );
-	add_action( 'mu_plugins_loaded', __NAMESPACE__ . '\\on_mu_plugins_loaded', 1 );
+	add_action( 'muplugins_loaded', __NAMESPACE__ . '\\on_muplugins_loaded', 1 );
 	add_action( 'admin_menu', __NAMESPACE__ . '\\remove_options_page', 99 );
 	add_action( 'network_admin_menu', __NAMESPACE__ . '\\remove_network_page', 99 );
 }
@@ -64,10 +64,15 @@ function on_plugins_loaded() {
  *
  * @return void
  */
-function on_mu_plugins_loaded() {
+function on_muplugins_loaded() {
 	$config = Altis\get_config()['modules']['advanced-security'];
 
 	if ( $config['enabled'] ) {
+		// Same checks as Patchstack's own mu-plugin loader: only run when licensed and the firewall is on.
+		if ( (int) get_option( 'patchstack_license_activated', 0 ) === 0 || (int) get_option( 'patchstack_basic_firewall', 0 ) !== 1 || (int) get_option( 'patchstack_license_free', 0 ) === 1 ) {
+			return;
+		}
+
 		if ( file_exists( Altis\ROOT_DIR . '/content/plugins/patchstack/patchstack.php' ) ) {
 			require_once Altis\ROOT_DIR . '/content/plugins/patchstack/patchstack.php';
 
