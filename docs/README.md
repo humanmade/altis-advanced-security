@@ -53,7 +53,8 @@ most effective way to eliminate new security vulnerabilities without sacrificing
 standard part of your subscription. Contact your account manager for more information about adding Advanced Security to your
 subscription.
 
-Once you have a license, enable the module in your `composer.json` file.
+Once you have a license, enable the module in your `composer.json` file, using the version number that matches your Altis version.
+For example, on Altis v23:
 
 ```json
 {
