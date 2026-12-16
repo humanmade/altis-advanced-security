@@ -11,3 +11,4 @@ modules:
     - WPDb
     - WPWebDriver
     - \Helper\Acceptance
+    - \Helper\WPCLI
